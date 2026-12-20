@@ -1,35 +1,17 @@
-import {useState, useEffect} from 'react'
+import {useState, useContext} from 'react' //useContext nos permite acceder a los datos del Context
+import {AppContext} from './context/AppContext.jsx'
 import './App.css'
 
 function App() {
-  const [peliculas, setPeliculas] = useState([]);
+  const { peliculas, setPeliculas, generos, setGeneros } = useContext(AppContext); //cambiamos esta fila porque podemos acceder a los datos del Context. peliculas y generos son los datos que hemos cargado desde el Context y setPeliculas y setGeneros son las funciones para actualizar esos datos
   const [titulo, setTitulo] = useState("");
   const [anyo, setAnyo] = useState("");
   const [generosSeleccionados, setGenerosSeleccionados] = useState([]);
-  const [generos, setGeneros] = useState([]);
   const [nuevoGenero, setNuevoGenero] = useState("");
   const [idEditar, setIdEditar] = useState(null);
   const [poster, setPoster] = useState("");
   const [busqueda, setBusqueda] = useState("")
 
-  useEffect(() => {
-
-  fetch("http://localhost:3000/peliculas")
-    .then((respuesta) => {
-      return respuesta.json();
-    })
-    .then((datos) => {
-      setPeliculas(datos);
-    });
-  fetch("http://localhost:3000/generos")
-    .then((respuesta) => {
-      return respuesta.json();
-    })
-    .then((datos) => {
-      setGeneros(datos);
-    })
-
-}, []);
 
 function crearPelicula(e) {
   e.preventDefault();
